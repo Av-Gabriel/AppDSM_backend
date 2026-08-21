@@ -17,6 +17,6 @@ Optional<User> findByNombreUsuario(String nombreUsuario);
 //boolean consulta si existe el correo o nombre de usuario y que devuelva true o false para agilizar
 //en ves de que se este busque un match exacto con findBy
 boolean existsByCorreo(String correo);
-boolean existexistsByNombreUsuario(String nombreUsuario);
+boolean existsByNombreUsuario(String nombreUsuario);
 
 }
