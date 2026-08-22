@@ -10,13 +10,14 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 2. Tabla de Categorías
+-- 2. Tabla de Categorías -- ALTER TABLE categories ADD COLUMN user_id BIGINT REFERENCES users(id);
 CREATE TABLE categories (
     id BIGSERIAL PRIMARY KEY,
     nombre VARCHAR(50) NOT NULL,
     tipo VARCHAR(10) CHECK (tipo IN ('GASTO', 'INGRESO')) NOT NULL,
     icono VARCHAR(50),
-    color VARCHAR(20)
+    color VARCHAR(20),
+    user_id BIGINT REFERENCES users(id)
 );
 
 -- 3. Tabla de Transacciones (Movimientos / Historial)
