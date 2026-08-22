@@ -3,8 +3,13 @@ package com.finanzas.backend.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
+
+import com.finanzas.backend.dto.UserRegistroDTO;
+import com.finanzas.backend.dto.UserResponseDTO;
 import com.finanzas.backend.entity.*;
 import com.finanzas.backend.service.UserService;
+
+import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,24 +32,29 @@ public UserController(UserService userService){
 }
 //obtener todos los usuarios
 @GetMapping
-public ResponseEntity<List<User>> obtenerTodos(){
+public ResponseEntity<List<UserResponseDTO>> obtenerTodos(){
     List<User> usuarios = userService.obtenerTodos();
-    return ResponseEntity.ok(usuarios);
+    List<UserResponseDTO> dtoUsuarios = usuarios.stream().map(user -> new UserResponseDTO(user)).toList();
+    return ResponseEntity.ok(dtoUsuarios);
+
 }
 
 // obtener usuario por id
     @GetMapping("/{id}")
-    public ResponseEntity<User> obtenerPorId(@PathVariable Long id) {
+    public ResponseEntity<UserResponseDTO> obtenerPorId(@PathVariable Long id) {
         return userService.obtenerPorId(id)
-                .map(user -> ResponseEntity.ok(user)) // Si existe: HTTP 200 OK
-                .orElse(ResponseEntity.notFound().build()); // Si no existe: HTTP 404 Not Found
+        .map(user -> new UserResponseDTO(user))
+        .map(dtoId -> ResponseEntity.ok(dtoId))
+        .orElse(ResponseEntity.notFound()
+        .build());
     }
 
     // registrar usuario
     @PostMapping
-    public ResponseEntity<User> registrarUsuario(@RequestBody User user) {
-        User nuevoUsuario = userService.registrarUsuario(user);
-        return ResponseEntity.status(HttpStatus.CREATED).body(nuevoUsuario); // Devuelve HTTP 201 Created
+    public ResponseEntity<UserResponseDTO> registrarUsuario(@Valid @RequestBody UserRegistroDTO userdto) {
+        User nuevoUsuario = userService.registrarUsuario(userdto);
+        UserResponseDTO dtoRespuesta = new UserResponseDTO(nuevoUsuario);
+        return ResponseEntity.status(HttpStatus.CREATED).body(dtoRespuesta); // Devuelve HTTP 201 Created
     }
 
     // eliminar usuario
