@@ -22,10 +22,12 @@ public UserService(UserRepository userRepository, PasswordEncoder passwordEncode
 public List<User> obtenerTodos(){
     return userRepository.findAll();
 }
-
-public Optional<User> obtenerPorId(Long id) {
+        //buscar usuario por id
+        public Optional<User> obtenerPorId(Long id) {
         return userRepository.findById(id);
-    }
+    }  
+    
+    //registrar usuario
         //cambiar RunTimeException
     public User registrarUsuario(UserRegistroDTO userdto) {
         //validacion primero
@@ -47,7 +49,7 @@ public Optional<User> obtenerPorId(Long id) {
 
         return userRepository.save(nuevoUsuario);
     }
-
+        //eliminar usuario
     public void eliminarUsuario(Long id) {
         userRepository.deleteById(id);
     }

@@ -53,7 +53,7 @@ private String nombreUsuario;
 private String correo;
 
 @NotBlank(message = "La contraseña no puede estar vacio")
-@Size(min = 4, max = 30)
+@Size(min = 4, max = 100)
 @Column(nullable = false, length = 100)
 private String contrasena;
 
