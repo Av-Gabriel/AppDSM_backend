@@ -49,4 +49,34 @@ public class TransactionService {
         public List<Transaction>obtenerTransaccionesDeUsuario(Long userId){
             return transactionRepository.findByUserId(userId);
         }
+
+        public Transaction actualizarTransaccion(Long transactionId, TransactionRegistroDTO dto, Long userId) {
+
+            Transaction transaction = transactionRepository.findByIdAndUserId(transactionId, userId)
+                    .orElseThrow(() -> new RuntimeException("Transaccion no encontrada"));
+
+            Category categoria = categoryRepository.findById(dto.categoriaId())
+                    .orElseThrow(() -> new RuntimeException("Categoria no encontrada"));
+
+            boolean esDefault = categoria.getUser() == null;
+            boolean esCustom = categoria.getUser() != null && categoria.getUser().getId().equals(userId);
+
+            if (!esDefault && !esCustom) {
+                throw new RuntimeException("No puedes usar una categoria que no es tuya");
+            }
+
+            transaction.setMonto(dto.monto());
+            transaction.setFecha(dto.fecha());
+            transaction.setDescripcion(dto.descripcion());
+            transaction.setCategoria(categoria);
+            transaction.setTipo(categoria.getTipo()); // se actualiza junto con la categoria
+
+            return transactionRepository.save(transaction);
+}
+        public void eliminarTransaccion(Long transactionId, Long userId) {
+            Transaction transaction = transactionRepository.findByIdAndUserId(transactionId, userId)
+                    .orElseThrow(() -> new RuntimeException("Transaccion no encontrada"));
+
+            transactionRepository.delete(transaction);
+}
 }

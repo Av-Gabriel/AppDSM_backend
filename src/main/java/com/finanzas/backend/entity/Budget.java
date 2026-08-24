@@ -24,7 +24,7 @@ public class Budget {
 @GeneratedValue(strategy = GenerationType.IDENTITY)
 private Long id;
 
-@Column(name = "monto_limtie", nullable = false,  precision = 10, scale = 2)
+@Column(name = "monto_limite", nullable = false,  precision = 10, scale = 2)
 private BigDecimal montoLimite;
 
 @Column(nullable = false)

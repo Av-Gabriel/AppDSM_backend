@@ -4,8 +4,10 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -36,6 +38,7 @@ public class CategoryController {
 
         Category nuevaCategoria = categoryService.crearCategoria(dto, userId);
         CategoryResponseDTO respuesta = new CategoryResponseDTO(nuevaCategoria);
+
         return ResponseEntity.status(HttpStatus.CREATED).body(respuesta);
     }
 
@@ -43,7 +46,10 @@ public class CategoryController {
     @GetMapping
     public ResponseEntity<List<CategoryResponseDTO>> obtenerCategorias(@RequestParam Long userId) {
         List<Category> categorias = categoryService.obtenerCategoriasUsuario(userId);
-        List<CategoryResponseDTO> dtos = categorias.stream().map(CategoryResponseDTO::new).toList();
+        List<CategoryResponseDTO> dtos = categorias.stream()
+        .map(CategoryResponseDTO::new)
+        .toList();
+        
         return ResponseEntity.ok(dtos);
     }
 
@@ -56,5 +62,29 @@ public class CategoryController {
         List<Category> categorias = categoryService.obtenerCategoriasPorTipo(tipo, userId);
         List<CategoryResponseDTO> dtos = categorias.stream().map(CategoryResponseDTO::new).toList();
         return ResponseEntity.ok(dtos);
+    }
+
+    // actualizar categoría
+    @PutMapping
+    public ResponseEntity<CategoryResponseDTO> actualizarCategoria(
+            @Valid @RequestBody CategoryRegistroDTO dto,
+            @RequestParam Long categoriaId,
+            @RequestParam Long userId) {
+
+        Category categoria = categoryService.actualizarCategoria(categoriaId, dto, userId);
+        CategoryResponseDTO respuesta = new CategoryResponseDTO(categoria);
+
+        return ResponseEntity.ok(respuesta);
+    }
+
+    // eliminar categoría
+    @DeleteMapping
+    public ResponseEntity<Void> eliminarCategoria(
+            @RequestParam Long categoriaId,
+            @RequestParam Long userId) {
+
+        categoryService.eliminarCategoria(categoriaId, userId);
+
+        return ResponseEntity.noContent().build();
     }
 }

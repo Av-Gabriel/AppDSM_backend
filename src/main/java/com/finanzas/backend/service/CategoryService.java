@@ -22,7 +22,7 @@ public class CategoryService {
 
     }
     //mostrar las categorias de un usuario
-    public List<Category> obtenerCategoriasUsuario (Long userId){
+        public List<Category> obtenerCategoriasUsuario (Long userId){
         return categoryRepository.findByUserIsNullOrUserId(userId);
     }
         // filtra las categorias por gasto o ingreso (para filtro)
@@ -47,5 +47,37 @@ public class CategoryService {
     return categoryRepository.save(nuevaCategoria);
 
         }
+
+        public Category actualizarCategoria(Long categoriaId, CategoryRegistroDTO dto, Long userId) {
+
+    Category categoria = categoryRepository.findByIdAndUserId(categoriaId, userId)
+            .orElseThrow(() -> new RuntimeException("Categoria no encontrada"));
+
+    if (categoria.getUser() == null) {
+        throw new RuntimeException("No se puede editar una categoria por defecto");
     }
+
+    if (categoryRepository.existsByNombreAndUserIdAndIdNot(dto.nombre(), userId, categoriaId)) {
+        throw new RuntimeException("Ya tienes una categoria con ese nombre");
+    }
+
+    categoria.setNombre(dto.nombre());
+    categoria.setTipo(dto.tipo());
+
+    return categoryRepository.save(categoria);
+}
+
+    public void eliminarCategoria(Long categoriaId, Long userId) {
+
+        Category categoria = categoryRepository.findByIdAndUserId(categoriaId, userId)
+                .orElseThrow(() -> new RuntimeException("Categoria no encontrada"));
+
+        if (categoria.getUser() == null) {
+            throw new RuntimeException("No se puede eliminar una categoria por defecto");
+        }
+
+        categoria.setActivo(false);
+        categoryRepository.save(categoria);
+    }
+}
 

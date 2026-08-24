@@ -37,6 +37,9 @@ private String icono;
 @Column(length = 20)
 private String color;
 
+@Column
+private Boolean activo = true;
+
 @ManyToOne
 @JoinColumn(name = "user_id", referencedColumnName = "id")
 private User user;

@@ -9,6 +9,7 @@ public record CategoryResponseDTO(
     TipoCategoria tipo,
     String icono,
     String color,
+    Boolean activo,
     Long userId
 ) {
 
@@ -18,6 +19,7 @@ public record CategoryResponseDTO(
         category.getTipo(), 
         category.getIcono(), 
         category.getColor(),
+        category.getActivo(),
         category.getUser() != null ? category.getUser().getId() : null);
     }
 }
