@@ -30,7 +30,8 @@ public class AuthController {
 
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
         String token = jwtService.generateToken(userDetails);
+        Long userId = userDetails.getUser().getId();
 
-        return ResponseEntity.ok(new AuthResponseDTO(token));
+        return ResponseEntity.ok(new AuthResponseDTO(token, userId));
     }
 }

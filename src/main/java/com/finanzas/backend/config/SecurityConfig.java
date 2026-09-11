@@ -3,8 +3,6 @@ package com.finanzas.backend.config;
 import com.finanzas.backend.repository.UserRepository;
 import com.finanzas.backend.security.JwtAuthFilter;
 import com.finanzas.backend.security.UserDetailsImpl;
-
-import io.jsonwebtoken.Jwt;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -23,7 +21,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.context.annotation.Lazy;
+
 
 @Configuration
 @EnableWebSecurity
